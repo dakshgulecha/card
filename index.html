@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="google-site-verification" content="57g083BSPVHU4Udh1wBt6C85eQzqHrgPMCmAaF30Auw" />
+    <link id="favicon" rel="icon" type="image/png" href="https://card.wtfishappening.workers.dev" />
+    <title>What Is My Card</title>
+    <meta name="description" content="what is my card" />
+    <link rel="canonical" href="https://card.wtfishappening.workers.dev" />
+    <meta property="og:title" content="What Is My Card" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://card.wtfishappening.workers.dev" />
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #0d1117;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+      }
+      img {
+        max-width: 90vw;
+        max-height: 90vh;
+        object-fit: contain;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      }
+    </style>
+  </head>
+  <body>
+    <img id="card-display" src="" alt="Active Card" />
+
+    <script>
+      const WORKER_URL = "https://card-bot.wtfishappening.workers.dev";
+      const img_element = document.getElementById("card-display");
+
+      function updateCard() {
+        // Fetch fresh image directly from Cloudflare KV with zero cache
+        img_element.src = `${WORKER_URL}?t=${Date.now()}`;
+      }
+
+      // Load instantly on open
+      updateCard();
+
+      // Auto-check for changes every 1 second
+      setInterval(updateCard, 1000);
+    </script>
+  </body>
+</html>
